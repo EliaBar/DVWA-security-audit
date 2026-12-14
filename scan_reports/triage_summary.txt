@@ -1,0 +1,177 @@
+=== GITLEAKS ===
+generic-api-key | vulnerabilities/csrf/help/help.php:54 | b124bd7 | user-token: 026d0caed93471b507ed460ebddbd096
+generic-api-key | external/recaptcha/recaptchalib.php:41 | 5ce2b49 | data-sitekey='6LelWk4UAAAAAGaBJWFusnIlAVoaCK8DWnRBDE4g'
+
+=== TRIVY FS ===
+Total: 0
+
+=== TRIVY IMAGE ===
+CRITICAL | CVE-2026-6653 | libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3 -> none | libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML inp
+CRITICAL | CVE-2026-139281 | linux-libc-dev 6.12.118-1 -> 6.12.121-1 | kernel: kernel: Firewall bypass via IPv6 fragment header offset trunca
+CRITICAL | CVE-2026-143060 | linux-libc-dev 6.12.118-1 -> none | kernel: kernel: ksmbd: Unauthorized file access via improper access co
+CRITICAL | CVE-2026-143150 | linux-libc-dev 6.12.118-1 -> 6.12.121-1 | kernel: kernel: Denial of service via use-after-free in TCP Fast Open 
+CRITICAL | CVE-2026-60002 | openssh-client 1:10.0p1-7+deb13u4 -> none | openssh: OpenSSH: Use-after-free vulnerability during host key re-exch
+HIGH | CVE-2026-14266 | 7zip 25.01+dfsg-1~deb13u2 -> none | 7-Zip XZ Decompression Heap-based Buffer Overflow Remote Code Executio
+HIGH | CVE-2026-48095 | 7zip 25.01+dfsg-1~deb13u2 -> none | 7-Zip is a file archiver with a high compression ratio. Versions 26.00
+HIGH | CVE-2026-76642 | bsdutils 1:2.41.5-0+deb13u1 -> none | util-linux: util-linux: failed external mount helper still runs privil
+HIGH | CVE-2026-78408 | bsdutils 1:2.41.5-0+deb13u1 -> none | util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migrat
+HIGH | CVE-2026-78409 | bsdutils 1:2.41.5-0+deb13u1 -> none | util-linux: util-linux: X-mount.subdir detached-tree resolution can es
+HIGH | CVE-2026-78410 | bsdutils 1:2.41.5-0+deb13u1 -> none | util-linux: util-linux: restricted bind mounts do not pin the source, 
+HIGH | CVE-2026-12064 | curl 8.14.1-2+deb13u7 -> none | curl: curl: SSH host verification bypass when using schemeless URLs wi
+HIGH | CVE-2026-8458 | curl 8.14.1-2+deb13u7 -> none | curl: libcurl: Unauthorized connection reuse due to a logical error
+
+=== SEMGREP ===
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/codeql-analysis.yml:37 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/codeql-analysis.yml:45 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/codeql-analysis.yml:56 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/codeql-analysis.yml:70 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/docker-image.yml:13 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/docker-image.yml:16 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/docker-image.yml:19 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/docker-image.yml:22 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+ERROR | run-shell-injection | /src/.github/workflows/docker-image.yml:29 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/pytest.yml:19 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/shiftleft-analysis.yml:19 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/shiftleft-analysis.yml:24 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/shiftleft-analysis.yml:33 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | github-actions-mutable-action-tag | /src/.github/workflows/vulnerable.yml:30 | ['CWE-1357: Reliance on Insufficiently Trustworthy Component', 'CWE-353: Missing Support for Integrity Check']
+WARNING | dvwa-php-weak-hash-md5 | /src/dvwa/includes/dvwaPage.inc.php:650 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | tainted-filename | /src/instructions.php:26 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | dvwa-php-weak-hash-md5 | /src/login.php:27 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/login.php:47 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | phpinfo-use | /src/phpinfo.php:8 | ['CWE-200: Exposure of Sensitive Information to an Unauthorized Actor']
+WARNING | tainted-exec | /src/vulnerabilities/api/src/HealthController.php:88 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/high.php:37 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/impossible.php:48 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/low.php:22 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/low.php:27 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/low.php:35 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/low.php:40 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/low.php:79 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/low.php:90 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/medium.php:21 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/bac/source/medium.php:22 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/medium.php:28 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/bac/source/medium.php:29 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/medium.php:33 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/bac/source/medium.php:43 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/bac/source/medium.php:71 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/bac/source/medium.php:73 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/brute/source/high.php:16 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/brute/source/high.php:20 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/high.php:28 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/high.php:29 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/brute/source/impossible.php:16 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/impossible.php:67 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/impossible.php:68 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/impossible.php:72 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/impossible.php:73 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/brute/source/low.php:9 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | tainted-sql-string | /src/vulnerabilities/brute/source/low.php:12 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/brute/source/low.php:13 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/low.php:21 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/low.php:22 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/brute/source/medium.php:11 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/brute/source/medium.php:15 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/medium.php:23 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/brute/source/medium.php:24 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/high.php:27 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/captcha/source/high.php:31 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/impossible.php:14 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/impossible.php:19 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/impossible.php:24 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/low.php:28 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/low.php:57 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/captcha/source/low.php:61 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/low.php:64 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/low.php:68 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/medium.php:28 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/medium.php:56 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/captcha/source/medium.php:65 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/captcha/source/medium.php:69 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/medium.php:72 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/captcha/source/medium.php:76 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:72 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:79 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:90 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:94 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:98 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/cryptography/source/low.php:101 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | echoed-request | /src/vulnerabilities/csp/source/jsonp.php:12 | ["CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/csp/source/jsonp.php:12 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/source/high.php:39 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/csrf/source/high.php:44 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/source/impossible.php:15 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/source/impossible.php:29 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/source/low.php:12 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/csrf/source/low.php:17 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/source/medium.php:14 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/csrf/source/medium.php:19 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/csrf/test_credentials.php:19 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/csrf/test_credentials.php:22 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/high.php:26 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/high.php:26 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/high.php:26 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/high.php:30 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/high.php:30 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/high.php:30 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/exec/source/high.php:34 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/impossible.php:22 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/impossible.php:22 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/impossible.php:22 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/impossible.php:26 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/impossible.php:26 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/impossible.php:26 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/exec/source/impossible.php:30 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/low.php:10 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/low.php:10 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/low.php:10 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/low.php:14 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/low.php:14 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/low.php:14 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/exec/source/low.php:18 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/medium.php:19 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/medium.php:19 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/medium.php:19 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | tainted-exec | /src/vulnerabilities/exec/source/medium.php:23 | ["CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"]
+ERROR | tainted-exec | /src/vulnerabilities/exec/source/medium.php:23 | ["CWE-94: Improper Control of Generation of Code ('Code Injection')"]
+ERROR | dvwa-php-cmdi-taint | /src/vulnerabilities/exec/source/medium.php:23 | CWE-78: Improper Neutralization of Special Elements used in an OS Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/exec/source/medium.php:27 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | tainted-filename | /src/vulnerabilities/fi/source/high.php:7 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/javascript/index.php:43 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/impossible.php:28 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/impossible.php:53 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli/source/low.php:10 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/sqli/source/low.php:11 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/low.php:20 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli/source/low.php:31 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/low.php:47 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/sqli/source/medium.php:12 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/medium.php:21 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/sqli/source/medium.php:43 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli_blind/source/high.php:11 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli_blind/source/high.php:33 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli_blind/source/low.php:11 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/sqli_blind/source/low.php:13 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli_blind/source/low.php:32 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/sqli_blind/source/medium.php:15 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | tainted-sql-string | /src/vulnerabilities/sqli_blind/source/medium.php:34 | ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"]
+WARNING | dvwa-php-unrestricted-upload | /src/vulnerabilities/upload/source/high.php:20 | CWE-434: Unrestricted Upload of File with Dangerous Type
+WARNING | dvwa-php-unrestricted-upload | /src/vulnerabilities/upload/source/low.php:9 | CWE-434: Unrestricted Upload of File with Dangerous Type
+WARNING | dvwa-php-unrestricted-upload | /src/vulnerabilities/upload/source/medium.php:18 | CWE-434: Unrestricted Upload of File with Dangerous Type
+WARNING | tainted-filename | /src/vulnerabilities/view_help.php:20 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_help.php:22 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source.php:63 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source.php:67 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source.php:68 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source_all.php:14 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source_all.php:18 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source_all.php:22 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | tainted-filename | /src/vulnerabilities/view_source_all.php:26 | ['CWE-918: Server-Side Request Forgery (SSRF)']
+WARNING | dvwa-php-weak-hash-md5 | /src/vulnerabilities/weak_id/source/high.php:10 | CWE-916: Use of Password Hash With Insufficient Computational Effort
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/xss_r/source/high.php:11 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/xss_r/source/low.php:8 | CWE-79: Improper Neutralization of Input During Web Page Generation
+WARNING | dvwa-php-xss-taint | /src/vulnerabilities/xss_r/source/medium.php:11 | CWE-79: Improper Neutralization of Input During Web Page Generation
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/xss_s/source/high.php:19 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/xss_s/source/low.php:17 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command
+ERROR | dvwa-php-sqli-taint | /src/vulnerabilities/xss_s/source/medium.php:19 | CWE-89: Improper Neutralization of Special Elements used in an SQL Command

@@ -1,0 +1,162 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a255ee-aedc-731c-8360-1346a15bd7f1",
+  "CreatedAt": "2026-12-08T13:53:55.420212305Z",
+  "ArtifactID": "sha256:7289614ca45d426521edd462eccfb53033d365e8fa19e8211d1af9b4b327e4d3",
+  "ArtifactName": "/src",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/digininja/DVWA.git",
+    "Branch": "master",
+    "Commit": "502ac150ce37c20ca6e04cab7c5ca959f315f2d0",
+    "CommitMsg": "Merge pull request #782 from digininja/dependabot/composer/vulnerabilities/api/symfony/yaml-8.1.11\n\nBump symfony/yaml from 8.1.2 to 8.1.11 in /vulnerabilities/api",
+    "Author": "Robin Wood \u003crobin@digi.ninja\u003e",
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "vulnerabilities/api/composer.lock",
+      "Class": "lang-pkgs",
+      "Type": "composer",
+      "Packages": [
+        {
+          "ID": "zircote/swagger-php@4.11.1",
+          "Name": "zircote/swagger-php",
+          "Identifier": {
+            "PURL": "pkg:composer/zircote/swagger-php@4.11.1",
+            "UID": "1deb7ba36f870891"
+          },
+          "Version": "4.11.1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "psr/log@3.0.2",
+            "symfony/deprecation-contracts@v3.8.1",
+            "symfony/finder@v7.2.2",
+            "symfony/yaml@v8.1.11"
+          ],
+          "Locations": [
+            {
+              "StartLine": 353,
+              "EndLine": 433
+            }
+          ],
+          "AnalyzedBy": "composer"
+        },
+        {
+          "ID": "psr/log@3.0.2",
+          "Name": "psr/log",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/log@3.0.2",
+            "UID": "16646a3679e907b6"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 9,
+              "EndLine": 58
+            }
+          ],
+          "AnalyzedBy": "composer"
+        },
+        {
+          "ID": "symfony/deprecation-contracts@v3.8.1",
+          "Name": "symfony/deprecation-contracts",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/deprecation-contracts@v3.8.1",
+            "UID": "42635584f31dc463"
+          },
+          "Version": "v3.8.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 59,
+              "EndLine": 129
+            }
+          ],
+          "AnalyzedBy": "composer"
+        },
+        {
+          "ID": "symfony/finder@v7.2.2",
+          "Name": "symfony/finder",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/finder@v7.2.2",
+            "UID": "a2f47b638135e1d4"
+          },
+          "Version": "v7.2.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 130,
+              "EndLine": 193
+            }
+          ],
+          "AnalyzedBy": "composer"
+        },
+        {
+          "ID": "symfony/polyfill-ctype@v1.37.0",
+          "Name": "symfony/polyfill-ctype",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-ctype@v1.37.0",
+            "UID": "72107b0371da12c8"
+          },
+          "Version": "v1.37.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 194,
+              "EndLine": 276
+            }
+          ],
+          "AnalyzedBy": "composer"
+        },
+        {
+          "ID": "symfony/yaml@v8.1.11",
+          "Name": "symfony/yaml",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/yaml@v8.1.11",
+            "UID": "bbc3aa3b0887883"
+          },
+          "Version": "v8.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "symfony/polyfill-ctype@v1.37.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 277,
+              "EndLine": 352
+            }
+          ],
+          "AnalyzedBy": "composer"
+        }
+      ]
+    }
+  ]
+}

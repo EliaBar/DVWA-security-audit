@@ -1,0 +1,87 @@
+rules:
+  - id: dvwa-php-sqli-taint
+    languages: [php]
+    severity: ERROR
+    mode: taint
+    message: "Potential SQL Injection: untrusted user input flows into mysqli_query without parameterization (CWE-89)."
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+    pattern-sources:
+      - pattern: $_GET[...]
+      - pattern: $_POST[...]
+      - pattern: $_REQUEST[...]
+    pattern-sanitizers:
+      - pattern: intval(...)
+    pattern-sinks:
+      - pattern: mysqli_query(...)
+
+  - id: dvwa-php-xss-taint
+    languages: [php]
+    severity: WARNING
+    mode: taint
+    message: "Potential XSS: untrusted user input flows into HTML output without htmlspecialchars escaping (CWE-79)."
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+    pattern-sources:
+      - pattern: $_GET[...]
+      - pattern: $_POST[...]
+      - pattern: $_REQUEST[...]
+    pattern-sanitizers:
+      - pattern: htmlspecialchars(...)
+    pattern-sinks:
+      - pattern: echo $DATA;
+      - pattern: $html .= $DATA;
+
+  - id: dvwa-php-cmdi-taint
+    languages: [php]
+    severity: ERROR
+    mode: taint
+    message: "Potential OS Command Injection: untrusted user input flows into OS command execution (CWE-78)."
+    metadata:
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+    pattern-sources:
+      - pattern: $_GET[...]
+      - pattern: $_POST[...]
+      - pattern: $_REQUEST[...]
+    pattern-sanitizers:
+      - pattern: escapeshellarg(...)
+      - pattern: escapeshellcmd(...)
+    pattern-sinks:
+      - pattern: shell_exec(...)
+      - pattern: exec(...)
+      - pattern: system(...)
+      - pattern: passthru(...)
+
+  - id: dvwa-php-lfi-taint
+    languages: [php]
+    severity: ERROR
+    mode: taint
+    message: "Potential File Inclusion (LFI/RFI): untrusted user input controls included file path (CWE-98)."
+    metadata:
+      cwe: "CWE-98: Improper Control of Filename for Include/Require Statement in PHP Program"
+    pattern-sources:
+      - pattern: $_GET[...]
+      - pattern: $_POST[...]
+      - pattern: $_REQUEST[...]
+    pattern-sinks:
+      - pattern: include($FILE);
+      - pattern: include $FILE;
+      - pattern: include_once($FILE);
+      - pattern: require($FILE);
+      - pattern: require_once($FILE);
+
+  - id: dvwa-php-weak-hash-md5
+    languages: [php]
+    severity: WARNING
+    message: "Weak cryptographic hash function MD5 detected; unsuitable for password storage (CWE-916)."
+    metadata:
+      cwe: "CWE-916: Use of Password Hash With Insufficient Computational Effort"
+    pattern: md5(...)
+
+  - id: dvwa-php-unrestricted-upload
+    languages: [php]
+    severity: WARNING
+    message: "File upload handler move_uploaded_file detected; verify strict MIME/content validation and storage permissions (CWE-434)."
+    metadata:
+      cwe: "CWE-434: Unrestricted Upload of File with Dangerous Type"
+    pattern: move_uploaded_file(...)

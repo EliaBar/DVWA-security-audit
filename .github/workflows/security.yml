@@ -1,0 +1,102 @@
+name: security
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read   
+
+jobs:
+  sast:
+    name: Static Application Security Testing (SAST)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare reports directory
+        run: mkdir -p scan_reports
+
+      - name: Run Semgrep (custom rules + p/php + p/owasp-top-ten)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep semgrep \
+            --config "p/php" \
+            --config "p/owasp-top-ten" \
+            --config "/src/scan_reports/custom_rules.yml" \
+            --exclude "scan_reports" \
+            --json --output /src/scan_reports/semgrep.json /src || true
+
+      - name: Run quality gate
+        run: python gate.py
+
+      - name: Upload SAST report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sast-report
+          path: scan_reports/semgrep.json
+
+  sca:
+    name: Software Composition Analysis (SCA) and SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare reports directory
+        run: mkdir -p scan_reports
+
+      - name: Trivy filesystem scan
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" aquasec/trivy:latest fs \
+            --format json --output /src/scan_reports/trivy-fs.json /src || true
+
+      - name: Trivy Docker image scan (CVE/CVSS)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" aquasec/trivy:latest image \
+            --format json --output /src/scan_reports/trivy-image.json ghcr.io/digininja/dvwa:latest || true
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" aquasec/trivy:latest image \
+            --format cyclonedx --output /src/scan_reports/sbom.json ghcr.io/digininja/dvwa:latest || true
+
+      - name: Upload SCA and SBOM artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sca-sbom-reports
+          path: |
+            scan_reports/trivy-fs.json
+            scan_reports/trivy-image.json
+            scan_reports/sbom.json
+
+  secrets:
+    name: Secret Scanning
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare reports directory
+        run: mkdir -p scan_reports
+
+      - name: Run gitleaks
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" zricethezav/gitleaks:latest detect \
+            --source="/src" \
+            --report-format json \
+            --report-path="/src/scan_reports/gitleaks.json" \
+            --exit-code 0
+
+      - name: Upload secrets report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secrets-report
+          path: scan_reports/gitleaks.json

@@ -1,0 +1,17 @@
+[PASS] V1_SQLi_Low_Blocked: UNION hash dump blocked
+[PASS] F1_SQLi_Low_Functional: Valid user_id=1 returns admin
+[PASS] V4_BlindSQLi_Low_Blocked: Boolean injection returns MISSING
+[PASS] F2_BlindSQLi_Low_Functional: Valid user_id=1 exists
+[PASS] V6_ReflectedXSS_Low_Blocked: Script tag HTML-encoded
+[PASS] F3_ReflectedXSS_Low_Functional: Normal greeting preserved
+[PASS] V9_StoredXSS_Low_Blocked: Stored payload HTML-encoded in guestbook
+[PASS] V10_DOMXSS_Low_Blocked: HTTP 302 redirect to ?default=English
+[PASS] F4_DOMXSS_Low_Functional: Allowed language 'French' returns HTTP 200
+[PASS] V2_SQLi_Medium_Blocked: Numeric POST UNION blocked
+[PASS] V5_BlindSQLi_Medium_Blocked: No delay (0.08s) and returns MISSING
+[PASS] V7_ReflectedXSS_Medium_Blocked: Mixed-case script tag HTML-encoded
+[PASS] V3_SQLi_High_Blocked: Session SQLi blocked
+[PASS] F5_SQLi_High_Functional: Valid session user_id=1 returns admin
+[PASS] V8_ReflectedXSS_High_Blocked: Event-handler img tag HTML-encoded
+
+Regression Summary: 15/15 PASSED
